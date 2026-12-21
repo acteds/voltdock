@@ -1,0 +1,60 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.local.rootward.shizuku"
+    android:versionCode="16" android:versionName="1.9">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="37"/>
+    <queries>
+        <package android:name="moe.shizuku.privileged.api"/>
+        <package android:name="org.lineageos.lineageparts"/>
+        <intent><action android:name="android.intent.action.POWER_USAGE_SUMMARY"/></intent>
+        <intent><action android:name="android.settings.BATTERY_SAVER_SETTINGS"/></intent>
+        <intent><action android:name="android.settings.SETTINGS"/></intent>
+    </queries>
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <application android:usesCleartextTraffic="true" android:name=".ObserverApp" android:label="@string/app_name" android:theme="@style/Theme"
+        android:icon="@mipmap/ic_launcher" android:allowBackup="false">
+        <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
+        <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="io.local.rootward.shizuku.shizuku"
+            android:exported="true" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"
+            android:multiprocess="false"/>
+        <provider android:name=".AutomationSignal" android:authorities="io.local.rootward.shizuku.automation"
+            android:exported="true" android:grantUriPermissions="false"/>
+        <activity android:name=".BatteryHealthActivity" android:label="电池健康详情" android:exported="false"/>
+        <activity android:name=".MainActivity" android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <service android:name=".CareTile" android:label="归根" android:icon="@drawable/ic_qs_battery"
+            android:exported="true" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+        </service>
+        <receiver android:name=".PowerWidget" android:label="归根 · 电池端功率" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="io.github.rootleaf.ui.action.APPEARANCE_CHANGED"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/care_widget"/>
+        </receiver>
+        <receiver android:name=".CareWidget" android:label="归根 · 电池养护" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="io.github.rootleaf.ui.action.APPEARANCE_CHANGED"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/care_widget"/>
+        </receiver>
+        <receiver android:name=".RestoreWatch" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <service android:name=".WatchService" android:foregroundServiceType="specialUse" android:exported="false">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started local battery monitoring with visible charge and temperature reminders"/>
+        </service>
+    </application>
+</manifest>
