@@ -52,7 +52,7 @@ test_acc() {
       echo restart >> "$fixture/restarts"
       if cmp -s "$plugin" "$old"; then return 0; fi
       [ ! -f "$fixture/fail-upgrade" ] || return 1
-      echo "$$" > "$dir/loaded-v6-pid"; chmod 600 "$dir/loaded-v6-pid";;
+      echo "$$" > "$dir/loaded-v7-pid"; chmod 600 "$dir/loaded-v7-pid";;
     *) return 2;;
   esac
 }
@@ -71,11 +71,11 @@ if [ "$old_stamp" = loaded-v5-pid ]; then
   cp "$record/clock" "$fixture/clock-before"
   (. "$commands/enable")
   cmp "$fixture/request-before" "$record/request"; cmp "$fixture/clock-before" "$record/clock"
-  [ -f "$dir/holding" ] && [ -f "$dir/loaded-v6-pid" ]
+  [ -f "$dir/holding" ] && [ -f "$dir/loaded-v7-pid" ]
   (. "$commands/snapshot") | grep -qx '@hold_loaded=true'
   (. "$commands/snapshot") | grep -qx '@trip_target=90'
   (. "$commands/cancelTrip")
-  cp "$old" "$plugin"; rm -f "$dir/loaded-v6-pid"
+  cp "$old" "$plugin"; rm -f "$dir/loaded-v7-pid"
 fi
 # v1.9 could have a pending ordinary one-shot or ordinary schedule. Reading or
 # attempting a failed upgrade must not consume either kind of authorization.
@@ -93,7 +93,7 @@ if [ "$old_stamp" = loaded-v3-pid ]; then
   [ -f "$marker" ] && [ "$(cat "$dir/resume-once")" = 75 ] && [ -f "$dir/holding" ]
   (. "$commands/cancel"); (. "$commands/cancelSchedule")
   # Restore the published baseline to exercise the later successful migration.
-  cp "$old" "$plugin"; rm -f "$dir/loaded-v6-pid"
+  cp "$old" "$plugin"; rm -f "$dir/loaded-v7-pid"
 fi
 # No writes or migration on plain reads, and reject a tampered plugin.
 (. "$commands/snapshot") | grep -qx '@hold_loaded=true'

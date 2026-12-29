@@ -23,6 +23,8 @@ public class ManualCommands {
         save(target.resolve("tripFull"), StrictHold.tripCommand(100, 360, plugin));
         save(target.resolve("tripLow"), StrictHold.tripCommand(74, 10, plugin));
         save(target.resolve("cancelTrip"), StrictHold.tripCommand(0, 0, null));
+        save(target.resolve("force"), StrictHold.forceCommand(2, 75, 90, plugin));
+        save(target.resolve("cancelForce"), StrictHold.forceCommand(0, 0, 0, null));
         for (int[] bounds : new int[][] {{101, 30}, {0, 10}, {90, 9}, {90, 361}}) {
             try {
                 StrictHold.tripCommand(bounds[0], bounds[1], plugin);
