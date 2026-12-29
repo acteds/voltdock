@@ -1,10 +1,12 @@
 package io.local.rootward.shizuku;
 
+import io.local.accpanel.acc.AccState;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.text.format.DateUtils;
-import io.local.accpanel.AccBackend;
+import io.local.accpanel.acc.AccBackend;
 import io.local.accpanel.MainActivity;
 import io.local.accpanel.R;
 
@@ -17,12 +19,12 @@ public final class AccWidget extends BatteryWidget {
   public static final String CONTROLS = "io.local.accpanel.widget.CONTROLS";
   private static final String SNAPSHOT = "widget_acc_readback";
 
-  public static void remember(Context c, AccBackend.State s) {
+  public static void remember(Context c, AccState s) {
     storeReadback(c, s);
     new AccWidget().refreshInstalled(c);
   }
 
-  static synchronized void storeReadback(Context c, AccBackend.State s) {
+  static synchronized void storeReadback(Context c, AccState s) {
     SharedPreferences p = c.getSharedPreferences(SNAPSHOT, Context.MODE_PRIVATE);
     if (s == null) {
       if (!p.contains("at")) return;

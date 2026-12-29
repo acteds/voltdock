@@ -1,9 +1,11 @@
 package io.local.rootward.shizuku;
 
+import io.local.accpanel.acc.AccState;
+
 import android.app.*;
 import android.content.*;
 import android.os.*;
-import io.local.accpanel.AccBackend;
+import io.local.accpanel.acc.AccBackend;
 import io.local.accpanel.MainActivity;
 import io.local.accpanel.RootAlarm;
 import java.util.concurrent.ExecutorService;
@@ -117,7 +119,7 @@ public final class RootSampling extends Service {
             if (r != null && recording(this)) {
               boolean allow = false;
               try {
-                AccBackend.State s = AccBackend.read();
+                AccState s = AccBackend.read();
                 AccWidget.storeReadback(this, s);
                 allow =
                     "运行中".equals(s.daemon)
