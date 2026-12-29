@@ -6,6 +6,7 @@ import android.os.CancellationSignal;
 import android.text.InputFilter;
 import android.widget.EditText;
 import io.local.rootward.analysis.DeviceDiagnostics;
+import io.github.rootleaf.ui.ThemeMenu;
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.concurrent.Executor;
@@ -23,28 +24,18 @@ public final class AnalysisTools {
   }
 
   public static void show(Activity a, DeviceDiagnostics.WakeSource wakeSource) {
-    new AlertDialog.Builder(a)
-        .setTitle("养护分析")
-        .setItems(
-            new String[] {"容量月报与换电记录", "夜间待机诊断", "充电配件对比", "部件能耗对比"},
-            (d, which) -> {
-              switch (which) {
-                case 0:
-                  history(a);
-                  break;
-                case 1:
-                  DeviceDiagnostics.showNight(a, wakeSource);
-                  break;
-                case 2:
-                  pick(a, System.currentTimeMillis(), Long.MAX_VALUE, null);
-                  break;
-                case 3:
-                  DeviceDiagnostics.showPower(a);
-                  break;
-              }
-            })
-        .setNegativeButton("关闭", null)
-        .show();
+    ThemeMenu.show(
+        a,
+        "养护分析",
+        "使用已保存的本机记录进行容量、待机与配件分析。",
+        new ThemeMenu.Item("电池与历史", "容量月报与换电记录", "查看容量估算、换电记录并导出 CSV",
+            () -> history(a)),
+        new ThemeMenu.Item(null, "夜间待机诊断", "对比睡眠前后读数，检查待机耗电与唤醒",
+            () -> DeviceDiagnostics.showNight(a, wakeSource)),
+        new ThemeMenu.Item("充电与部件", "充电配件对比", "选择两段接电记录，比较充电器、线材与条件",
+            () -> pick(a, System.currentTimeMillis(), Long.MAX_VALUE, null)),
+        new ThemeMenu.Item(null, "部件能耗对比", "查看屏幕、网络等部件的耗电趋势",
+            () -> DeviceDiagnostics.showPower(a)));
   }
 
   private interface Task<T> {

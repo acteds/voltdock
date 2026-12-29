@@ -68,11 +68,17 @@ public final class ThemeHome extends LinearLayout {
 
     public ThemeHome(Activity activity, ThemePack pack, Readings readings, boolean battery,
                      String actionName, Runnable action, String moreName, Runnable more) {
-        this(activity, pack, readings, battery, actionName, action, moreName, more, null);
+        this(activity, pack, readings, battery, actionName, action, moreName, more, null, true);
     }
 
     public ThemeHome(Activity activity, ThemePack pack, Readings readings, boolean battery,
                      String actionName, Runnable action, String moreName, Runnable more, Runnable healthDetails) {
+        this(activity, pack, readings, battery, actionName, action, moreName, more, healthDetails, true);
+    }
+
+    public ThemeHome(Activity activity, ThemePack pack, Readings readings, boolean battery,
+                     String actionName, Runnable action, String moreName, Runnable more, Runnable healthDetails,
+                     boolean showThemePicker) {
         super(activity);
         this.activity = activity; this.pack = pack; this.readings = readings; this.battery = battery;
         first = battery ? "当前电量" : "可用运存";
@@ -83,9 +89,11 @@ public final class ThemeHome extends LinearLayout {
         TextView title = label(title(), pack.titleSize, pack.ink, true);
         if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
         header.addView(title, new LayoutParams(0, WRAP, 1));
-        Button picker = button("主题包", () -> ThemePack.choose(activity));
-        picker.setContentDescription("主题包，当前" + pack.design.label);
-        header.addView(picker, new LayoutParams(WRAP, WRAP));
+        if (showThemePicker) {
+            Button picker = button("主题包", () -> ThemePack.choose(activity));
+            picker.setContentDescription("主题包，当前" + pack.design.label);
+            header.addView(picker, new LayoutParams(WRAP, WRAP));
+        }
         addView(header);
         if (healthDetails != null) {
             Button health = button("电池健康详情", healthDetails);
