@@ -14,10 +14,10 @@
   <b>ACC</b> · Android 6.0+ (root for control) &nbsp;|&nbsp; <b>Shizuku</b> · Android 7.0+ (monitor without root)
 </p>
 <p align="center">
-  <a href="https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk">Download ACC 2.3.1</a> ·
-  <a href="https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk">Download Shizuku 1.9</a> ·
-  <a href="https://github.com/RC-9246/rootward/releases/tag/v2.3.1">Release notes and source</a> ·
-  <a href="https://github.com/RC-9246/rootward/releases/download/v2.3.1/SHA256SUMS">SHA-256</a>
+  <a href="https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk">Download ACC 2.3.1</a> ·
+  <a href="https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk">Download Shizuku 1.9</a> ·
+  <a href="https://github.com/acteds/rootward/releases/tag/v2.3.1">Release notes and source</a> ·
+  <a href="https://github.com/acteds/rootward/releases/download/v2.3.1/SHA256SUMS">SHA-256</a>
 </p>
 <p align="center">
   <strong>English</strong> · <a href="#zh-cn">简体中文</a>
@@ -46,8 +46,8 @@
 
 | Edition | Install requirement | What can actually stop charging? |
 | --- | --- | --- |
-| **[ACC 2.3.1 APK](https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk)** | Android **6.0+** (API 23); working root and ACC for control | ACC operates a supported hardware charging switch. Root access alone does not guarantee this switch exists or works. |
-| **[Shizuku 1.9 APK](https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk)** | Android **7.0+** (API 24); no root; Shizuku is optional | A supported shell-writable kernel interface, a supported manufacturer protection setting, or a configured dedicated Home Assistant/Shelly outlet, depending on the device and mode. Without a compatible control path, the app **monitors and reminds; it does not stop charging**. |
+| **[ACC 2.3.1 APK](https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk)** | Android **6.0+** (API 23); working root and ACC for control | ACC operates a supported hardware charging switch. Root access alone does not guarantee this switch exists or works. |
+| **[Shizuku 1.9 APK](https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk)** | Android **7.0+** (API 24); no root; Shizuku is optional | A supported shell-writable kernel interface, a supported manufacturer protection setting, or a configured dedicated Home Assistant/Shelly outlet, depending on the device and mode. Without a compatible control path, the app **monitors and reminds; it does not stop charging**. |
 
 If you already use Rootward to hold charging across USB reconnects, install the ACC update, open **巡航运行检查与恢复**, and tap **载入新版插件**. Your charge range and current cycle carry over.
 
@@ -135,7 +135,7 @@ This is a feature comparison against published documentation, not a universal ra
 
 ## Quick start
 
-1. Download the **signed APK for your edition** from the release. The same release provides matching source archives and [SHA256SUMS](https://github.com/RC-9246/rootward/releases/download/v2.3.1/SHA256SUMS). The edition’s existing signing key is retained for in-place upgrades.
+1. Download the **signed APK for your edition** from the release. The same release provides matching source archives and [SHA256SUMS](https://github.com/acteds/rootward/releases/download/v2.3.1/SHA256SUMS). The edition’s existing signing key is retained for in-place upgrades.
 2. **ACC:** grant root. If ACC is already running, refresh to read its configuration. Otherwise, open **充电控制 → 内置 ACC 模块 → 导出模块 ZIP** and install the bundled upstream module through Magisk. Non-Magisk setups must still meet [ACC's root, BusyBox and daemon requirements](https://github.com/VR-25/acc/blob/v2023.10.16/README.md#requirements).
 3. **Shizuku:** start with recording and reminders. If you want direct or outlet control, read the [setup guide](shizuku/README.md), verify the selected control path, then check the device's observed charging state. Do not infer compatibility from Android version alone.
 
@@ -154,7 +154,7 @@ The Shizuku edition keeps up to 30 days of local sample history for CSV export. 
 
 The health page was tested on Android 6 (ACC), Android 7 (Shizuku) and Android 17 (both editions) in emulators. Android 17 checks covered all six themes in light and dark mode, with system animations enabled for the light-mode runs and disabled for the dark-mode runs.
 
-The [2.2.2 / 1.8.4 release](https://github.com/RC-9246/rootward/releases/tag/v2.2.2) records the six themes, resizable widgets and retained signing. The [earlier detailed validation](docs/care-extensions.md) separately documents an **ACC 2.0 → 2.1 in-place upgrade on a OnePlus 8T**, with the daemon/plugin observed and ACC configuration unchanged, plus repeated tests using controlled battery inputs, emulators and a local plug-protocol test service. The [Android test matrix](docs/android-compatibility.md) distinguishes old-API installs, newer display/16 KB tests and preview-image coverage. These are not physical charging tests for every ROM, a complete natural discharge cycle on the OnePlus, or validation of all real Shelly hardware.
+The [2.2.2 / 1.8.4 release](https://github.com/acteds/rootward/releases/tag/v2.2.2) records the six themes, resizable widgets and retained signing. The [earlier detailed validation](docs/care-extensions.md) separately documents an **ACC 2.0 → 2.1 in-place upgrade on a OnePlus 8T**, with the daemon/plugin observed and ACC configuration unchanged, plus repeated tests using controlled battery inputs, emulators and a local plug-protocol test service. The [Android test matrix](docs/android-compatibility.md) distinguishes old-API installs, newer display/16 KB tests and preview-image coverage. These are not physical charging tests for every ROM, a complete natural discharge cycle on the OnePlus, or validation of all real Shelly hardware.
 
 Battery-side power is estimated from the phone's voltage and net battery current. It is not charger input power. Capacity is a trend estimate where the device supplies usable charge counters, not a laboratory health measurement. Missing readings are shown as missing.
 
@@ -189,7 +189,7 @@ Compare two recorded sessions under similar battery level, temperature and scree
 
 ## Help test a device
 
-A useful [compatibility report](https://github.com/RC-9246/rootward/issues/new) names the **phone model, exact ROM/Android build, Rootward edition/version and control path**. Include the two thresholds, whether the cap had already been reached before reconnecting, what you expected, and what actually happened. If possible, attach a redacted screenshot or short log excerpt showing the policy, readback and observed state. Remove device identifiers, outlet addresses and credentials.
+A useful [compatibility report](https://github.com/acteds/rootward/issues/new) names the **phone model, exact ROM/Android build, Rootward edition/version and control path**. Include the two thresholds, whether the cap had already been reached before reconnecting, what you expected, and what actually happened. If possible, attach a redacted screenshot or short log excerpt showing the policy, readback and observed state. Remove device identifiers, outlet addresses and credentials.
 
 <a id="zh-cn"></a>
 
@@ -207,10 +207,10 @@ A useful [compatibility report](https://github.com/RC-9246/rootward/issues/new) 
   <b>ACC</b> · Android 6.0+（控充需 Root） &nbsp;|&nbsp; <b>Shizuku</b> · Android 7.0+（可免 Root 监测）
 </p>
 <p align="center">
-  <a href="https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk">下载 ACC 2.3.1</a> ·
-  <a href="https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk">下载 Shizuku 1.9</a> ·
-  <a href="https://github.com/RC-9246/rootward/releases/tag/v2.3.1">发行说明与源码</a> ·
-  <a href="https://github.com/RC-9246/rootward/releases/download/v2.3.1/SHA256SUMS">SHA-256</a>
+  <a href="https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk">下载 ACC 2.3.1</a> ·
+  <a href="https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk">下载 Shizuku 1.9</a> ·
+  <a href="https://github.com/acteds/rootward/releases/tag/v2.3.1">发行说明与源码</a> ·
+  <a href="https://github.com/acteds/rootward/releases/download/v2.3.1/SHA256SUMS">SHA-256</a>
 </p>
 <p align="center">
   <a href="#en">English</a> · <strong>简体中文</strong>
@@ -239,8 +239,8 @@ A useful [compatibility report](https://github.com/RC-9246/rootward/issues/new) 
 
 | 版本 | 安装条件 | 什么情况下能真正停充？ |
 | --- | --- | --- |
-| **[ACC 2.3.1 APK](https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk)** | **Android 6.0+**（API 23）；控制需可用的 Root 和 ACC | ACC 经设备支持的硬件充电开关执行。**能 Root 不等于内核能停充。** |
-| **[Shizuku 1.9 APK](https://github.com/RC-9246/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk)** | **Android 7.0+**（API 24）；无需 Root，Shizuku 可选 | 视机型和模式而定：兼容的可写内核接口、受支持的原厂保护设置，或已配置的 Home Assistant／Shelly 专用插座。没有可用执行路径时，**只能监测和提醒，不会切断充电**。 |
+| **[ACC 2.3.1 APK](https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-2.3.1.apk)** | **Android 6.0+**（API 23）；控制需可用的 Root 和 ACC | ACC 经设备支持的硬件充电开关执行。**能 Root 不等于内核能停充。** |
+| **[Shizuku 1.9 APK](https://github.com/acteds/rootward/releases/download/v2.3.1/Rootward-Shizuku-1.9.apk)** | **Android 7.0+**（API 24）；无需 Root，Shizuku 可选 | 视机型和模式而定：兼容的可写内核接口、受支持的原厂保护设置，或已配置的 Home Assistant／Shelly 专用插座。没有可用执行路径时，**只能监测和提醒，不会切断充电**。 |
 
 已开启跨插拔巡航的用户，覆盖安装 ACC 版后，打开「巡航运行检查与恢复」，点「载入新版插件」。升级会沿用原有充电区间和本轮停充状态。
 
@@ -328,7 +328,7 @@ flowchart LR
 
 ## 快速开始
 
-1. 从发布页下载对应的**签名 APK**。同页提供匹配的源码包和 [SHA256SUMS](https://github.com/RC-9246/rootward/releases/download/v2.3.1/SHA256SUMS)；两版沿用各自原签名，可分别覆盖旧版。
+1. 从发布页下载对应的**签名 APK**。同页提供匹配的源码包和 [SHA256SUMS](https://github.com/acteds/rootward/releases/download/v2.3.1/SHA256SUMS)；两版沿用各自原签名，可分别覆盖旧版。
 2. **ACC 版：**授权 Root。已安装并运行 ACC 的设备，先点刷新读取配置；没有 ACC 的设备，从「充电控制 → 内置 ACC 模块 → 导出模块 ZIP」导出原版模块，再通过 Magisk 安装。其他 Root 方案仍须满足 [ACC 的权限、BusyBox 和守护进程要求](https://github.com/VR-25/acc/blob/v2023.10.16/README.md#requirements)。
 3. **Shizuku 版：**先开记录与提醒。若需要驱动或插座执行，按[使用指南](shizuku/README.md)确认路径，再观察充电状态。不要仅凭系统版本判断能否停充。
 
@@ -347,7 +347,7 @@ Shizuku 版的本机采样记录保留最近 30 天，可导出 CSV；策略与�
 
 健康详情页已在 Android 6（ACC）、Android 7（Shizuku）和 Android 17（两版）模拟器上验证。Android 17 上逐一检查了六套主题，浅色测试开启系统动画，深色测试关闭系统动画。
 
-[2.2.2／1.8.4 发布说明](https://github.com/RC-9246/rootward/releases/tag/v2.2.2)记录了六套主题、小组件及保留原签名。[早期详细验收](docs/care-extensions.md)另记录了**一加 8T 实机从 ACC 2.0 覆盖到 2.1**：核对了新插件、运行进程和未变更的 ACC 配置；策略与异常场景另外在模拟器、受控电池输入和自建插座协议服务上重复测试。[系统验证矩阵](docs/android-compatibility.md)区分低版本、较新系统的显示／16 KB 检查及预览镜像覆盖。不把这些结果说成新版已在所有 ROM 实测停充、该一加已完成一次自然回落全程，或所有 Shelly 实物均已验证。
+[2.2.2／1.8.4 发布说明](https://github.com/acteds/rootward/releases/tag/v2.2.2)记录了六套主题、小组件及保留原签名。[早期详细验收](docs/care-extensions.md)另记录了**一加 8T 实机从 ACC 2.0 覆盖到 2.1**：核对了新插件、运行进程和未变更的 ACC 配置；策略与异常场景另外在模拟器、受控电池输入和自建插座协议服务上重复测试。[系统验证矩阵](docs/android-compatibility.md)区分低版本、较新系统的显示／16 KB 检查及预览镜像覆盖。不把这些结果说成新版已在所有 ROM 实测停充、该一加已完成一次自然回落全程，或所有 Shelly 实物均已验证。
 
 电池端功率用手机报告的电压与电池净电流估算，不是充电器输入功率。容量需要有效的电荷计数，只用于同一设备的趋势参考。缺测不填零。
 
@@ -382,7 +382,7 @@ Shizuku 版的本机采样记录保留最近 30 天，可导出 CSV；策略与�
 
 ## 欢迎提交机型实测
 
-提交 [兼容性反馈](https://github.com/RC-9246/rootward/issues/new) 时，请注明 **机型、ROM／Android 具体版本、归根版本、所用控制路径**。说明上下限、重插前是否到过上限、预期和实际表现。可以附一张脱敏截图或短日志，尽量同时保留策略、回执和实际状态。请删除设备标识、插座地址和访问凭据。
+提交 [兼容性反馈](https://github.com/acteds/rootward/issues/new) 时，请注明 **机型、ROM／Android 具体版本、归根版本、所用控制路径**。说明上下限、重插前是否到过上限、预期和实际表现。可以附一张脱敏截图或短日志，尽量同时保留策略、回执和实际状态。请删除设备标识、插座地址和访问凭据。
 
 ## Build · 构建与上游
 
@@ -398,8 +398,8 @@ ACC 版构建依赖 Bash、JDK 17、Android SDK Platform 37.2、Build Tools 37.0
 
 ## License / 许可证
 
-[MITNC-1.0](LICENSE) covers RC-9246’s original Rootward code and documentation. ACC, Shizuku, AndroidX and the desugaring libraries retain their upstream terms. See the [Shizuku and AndroidX notices](shizuku/app/src/main/res/raw/) and [OpenJDK and R8 licenses](shizuku/desugar-licenses/).
+[MITNC-1.0](LICENSE) covers acteds’s original Rootward code and documentation. ACC, Shizuku, AndroidX and the desugaring libraries retain their upstream terms. See the [Shizuku and AndroidX notices](shizuku/app/src/main/res/raw/) and [OpenJDK and R8 licenses](shizuku/desugar-licenses/).
 
-[MITNC-1.0](LICENSE) 适用于 RC-9246 原创的 Rootward 代码与文档。ACC、Shizuku、AndroidX 和脱糖库继续适用各自的上游许可证。
+[MITNC-1.0](LICENSE) 适用于 acteds 原创的 Rootward 代码与文档。ACC、Shizuku、AndroidX 和脱糖库继续适用各自的上游许可证。
 
 The ACC APK includes the original **VR25 ACC v2023.10.16** ZIP, distributed under GNU GPL v3 or later with original notices and sources. ACC 版内置上游原版模块，保留原署名、源码及许可证。 [Upstream release · 上游发行包](https://github.com/VR-25/acc/releases/tag/v2023.10.16) · [Source and license · 源码与许可证](https://github.com/VR-25/acc/tree/v2023.10.16)

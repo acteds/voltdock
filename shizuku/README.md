@@ -1,10 +1,10 @@
 # 归根 · Shizuku | Rootward
 
-无需 root 的 Android 电池养护工具。支持 Android 7.0 及以上，界面使用中文，包名为 `io.local.rootward.shizuku`，可与归根 ACC 版并存。[下载已发布的 1.9 APK](https://github.com/RC-9246/rootward/releases/download/v2.3/Rootward-Shizuku-1.9.apk)
+无需 root 的 Android 电池养护工具。支持 Android 7.0 及以上，界面使用中文，包名为 `io.local.rootward.shizuku`，可与归根 ACC 版并存。[下载已发布的 1.9 APK](https://github.com/acteds/rootward/releases/download/v2.3/Rootward-Shizuku-1.9.apk)
 
 1.8.4 的首页可切换六套界面主题。桌面电池养护和功率组件会随所选主题更新配色。「本机记录」可按更换的电池查看容量月报和导出长期记录。
 
-1.8 可验证一次真实跨插拔巡航、设低温与回温线、跟随系统闹钟补电，也可查看容量月报、待机与配件对比。有相应硬件时可接入 Shelly 计量插座、读写已识别的原厂限充设置或查看部件能耗。[新功能入口、适用条件与实测结果](https://github.com/RC-9246/rootward/blob/main/docs/care-extensions.md)
+1.8 可验证一次真实跨插拔巡航、设低温与回温线、跟随系统闹钟补电，也可查看容量月报、待机与配件对比。有相应硬件时可接入 Shelly 计量插座、读写已识别的原厂限充设置或查看部件能耗。[新功能入口、适用条件与实测结果](https://github.com/acteds/rootward/blob/main/docs/care-extensions.md)
 
 | 手机和外设条件 | 可以使用的功能 |
 | --- | --- |
