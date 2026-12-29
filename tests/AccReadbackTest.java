@@ -1,5 +1,10 @@
 package io.local.accpanel;
 
+import io.local.accpanel.acc.AccBackend;
+import io.local.accpanel.acc.AccState;
+import io.local.accpanel.acc.StrictHold;
+import io.local.accpanel.profile.CareProfile;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -17,26 +22,26 @@ public final class AccReadbackTest {
         Files.write(gauge.resolve("type"), "Battery\n".getBytes(StandardCharsets.US_ASCII));
         Files.write(gauge.resolve("charge_full"), "3600000\n".getBytes(StandardCharsets.US_ASCII));
         Files.write(gauge.resolve("charge_full_design"), "4000000\n".getBytes(StandardCharsets.US_ASCII));
-        AccBackend.State first = AccBackend.read();
+        AccState first = AccBackend.read();
         require(first.fullUah == 3600000 && first.designUah == 4000000);
         Files.write(gauge.resolve("scope"), "Device\n".getBytes(StandardCharsets.US_ASCII));
         require(AccBackend.read().fullUah == -1);
         Files.delete(gauge.resolve("scope"));
         Files.delete(gauge.resolve("charge_full_design"));
-        AccBackend.State partial = AccBackend.read();
+        AccState partial = AccBackend.read();
         require(partial.fullUah == 3600000 && partial.designUah == -1);
         require(first.tripTarget == 0 && first.tripUntil == 0);
         String trip = "__VERSION__\nv2023.10.16 (202310160)\n__DAEMON__\n0\n__SETTINGS__\n"
                 + "resume_capacity=50\npause_capacity=75\nmax_temp=50\nresume_temp=45\n"
                 + "@hold_setting=true\n@hold_phase=true\n@hold_loaded=true\n@trip_lo=50\n@trip_hi=75\n"
                 + "@trip_target=90\n@trip_until=1900001800\n";
-        AccBackend.State granted = new AccBackend.State(trip);
+        AccState granted = new AccState(trip);
         require(granted.tripTarget == 90 && granted.tripUntil == 1900001800L && granted.holdLoaded);
         for (String invalidTrip : new String[]{
                 trip.replace("@trip_lo=50", "@trip_lo=49"), trip.replace("@trip_hi=75", "@trip_hi=80"),
                 trip.replace("@trip_target=90", "@trip_target=101"), trip.replace("@trip_until=1900001800", "@trip_until=?"),
                 trip.replace("resume_temp=45", "resume_temp=45r"), trip.replace("v2023.10.16", "other")}) {
-            AccBackend.State ignored = new AccBackend.State(invalidTrip);
+            AccState ignored = new AccState(invalidTrip);
             require(ignored.tripTarget == 0 && ignored.tripUntil == 0);
         }
         require(first.driverLevel == 61 && first.driverTempTenths == 376 && "未充电".equals(first.driverStatus));
@@ -50,7 +55,7 @@ public final class AccReadbackTest {
         Files.write(iface, "battCapacity=gauge/capacity\nbattCapacity=gauge/capacity\n".getBytes(StandardCharsets.UTF_8));
         require(AccBackend.read().driverLevel == null);
         Files.write(iface, "battCapacity=../unexpected/capacity\nbattStatus=/absolute/status\ntemp=/dev/.dummy-temp\n".getBytes(StandardCharsets.UTF_8));
-        AccBackend.State invalid = AccBackend.read();
+        AccState invalid = AccBackend.read();
         require(invalid.driverLevel == null && invalid.driverTempTenths == null && invalid.driverStatus == null);
         Files.delete(iface);
         require(AccBackend.read().lower == 50);
@@ -63,17 +68,17 @@ public final class AccReadbackTest {
         require(CareProfile.decode("75,50,35,40") == null);
         require(CareProfile.decode("50,75,40,40") == null);
         require(CareProfile.decode("0,99,10,88") == null);
-        require("%".equals(AccBackend.State.capacityUnit(100)));
-        require(AccBackend.State.capacityUnit(101).startsWith("%"));
-        require(AccBackend.State.capacityUnit(3000).startsWith("%"));
-        require(" mV".equals(AccBackend.State.capacityUnit(3001)));
+        require("%".equals(AccState.capacityUnit(100)));
+        require(AccState.capacityUnit(101).startsWith("%"));
+        require(AccState.capacityUnit(3000).startsWith("%"));
+        require(" mV".equals(AccState.capacityUnit(3001)));
         String report = AccBackend.read().advancedReport();
         for (String expected : new String[]{"1250 mA", "4100 mV", "4050 mV", "55 秒", "优先非空闲开关", "未设置", "未上报"})
             require(report.contains(expected));
         Path cfg = fixture.resolve("configuration");
         String data = new String(Files.readAllBytes(cfg), StandardCharsets.UTF_8).replace("resume_temp=40", "resume_temp=40r");
         Files.write(cfg, data.getBytes(StandardCharsets.UTF_8));
-        AccBackend.State saved = AccBackend.applyProfile(daily);
+        AccState saved = AccBackend.applyProfile(daily);
         require(saved.lower == 50 && saved.upper == 75 && saved.resumeTemp == 35 && saved.maxTemp == 40 && saved.resumeOverridesCapacity);
         Path writes = fixture.resolve("settings-written");
         require(Files.readAllLines(writes).size() == 1);
