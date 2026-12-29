@@ -41,8 +41,8 @@ def main():
     keys = ("font_scale", "accelerometer_rotation", "user_rotation")
     original = {key: shell("settings", "get", "system", key) for key in keys}
     packages = {
-        "io.local.accpanel": {"仪表盘", "归根", "Rootward"},
-        "io.local.rootward.shizuku": {"归根 · Shizuku", "电池概览"},
+        "io.github.acteds.voltdock": {"仪表盘", "泊电", "VoltDock"},
+        "io.local.rootward.shizuku": {"泊电 · Shizuku", "电池概览"},
     }
     try:
         shell("settings", "put", "system", "accelerometer_rotation", "0")

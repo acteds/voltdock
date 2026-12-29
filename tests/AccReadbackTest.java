@@ -1,9 +1,9 @@
-package io.local.accpanel;
+package io.github.acteds.voltdock;
 
-import io.local.accpanel.acc.AccBackend;
-import io.local.accpanel.acc.AccState;
-import io.local.accpanel.acc.StrictHold;
-import io.local.accpanel.profile.CareProfile;
+import io.github.acteds.voltdock.acc.AccBackend;
+import io.github.acteds.voltdock.acc.AccState;
+import io.github.acteds.voltdock.acc.StrictHold;
+import io.github.acteds.voltdock.profile.CareProfile;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

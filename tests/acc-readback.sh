@@ -58,8 +58,8 @@ printf '%s\n' "$2" | sed \
 SU
 chmod +x bin/acc bin/su
 export PATH="$ROOTWARD_FIXTURE/bin:$PATH"
-src="$project/app/src/main/java/io/local/accpanel"
+src="$project/app/src/main/java/io/github/acteds/voltdock"
 javac -d classes "$src/acc/StrictHold.java" "$src/acc/AccShell.java" "$src/acc/AccState.java" \
   "$src/acc/AccBackend.java" "$src/acc/PluginIdentity.java" "$src/acc/PluginInstaller.java" \
   "$src/profile/CareProfile.java" "$project/tests/AccReadbackTest.java"
-java -cp classes io.local.accpanel.AccReadbackTest
+java -cp classes io.github.acteds.voltdock.AccReadbackTest

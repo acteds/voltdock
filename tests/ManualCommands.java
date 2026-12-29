@@ -1,6 +1,6 @@
-package io.local.accpanel;
+package io.github.acteds.voltdock;
 
-import io.local.accpanel.acc.StrictHold;
+import io.github.acteds.voltdock.acc.StrictHold;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
