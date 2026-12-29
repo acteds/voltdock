@@ -12,6 +12,19 @@ current_limit() {
   value=$("$acc" -sp '^max_charging_current=' | sed -n 's/^max_charging_current=/limit:/p')
   case "$value" in limit:) echo default;; limit:*) value=${value#limit:}; number "$value" && [ "$value" -le 9999 ] && echo "$value";; *) return 1;; esac
 }
+switch_value() {
+  "$acc" -sp '^charging_switch=' | sed -n 's/^charging_switch=//p'
+}
+switch_mode() {
+  local value
+  value=$(switch_value) || return 1
+  case "$value" in *' --') value=${value% --};; esac
+  case "$value" in
+    'battery/constant_charge_current_max 3300000 0') echo off;;
+    'battery/constant_charge_current_max 3300000 10000') echo idle;;
+    *) echo unsupported;;
+  esac
+}
 check_version() {
   [ "$("$acc" -v | sed '/^$/d')" = 'v2023.10.16 (202310160)' ] || fail_tool '此版 ACC 尚未适配。'
 }
@@ -40,6 +53,7 @@ restore_rate() {
 do_tool() {
   local action=$1 arg=${2:-0} extra=${3:-0} previous rate actual old token trace pid freezer hierarchy
   local saved_pid saved_group beat_pid beat_up beat_wall beat_level
+  local mode current original target suffix attempt input_node prior_suspend
   case "$action" in
     status|recover)
       frozen_group
@@ -72,6 +86,7 @@ do_tool() {
       rate_supported && echo current_sensor=true
       if rate_supported; then echo "driver_ua=$(cat "$gauge")"; fi
       echo "rate=$(current_limit)"
+      echo "charge_mode=$(switch_mode)"
       if reg "$base/rootward-controls/slow"; then sed 's/^/saved_rate=/' "$base/rootward-controls/slow"; fi
       ;;
     cycle-start|cycle-stop|cycle-read|cold)
@@ -104,6 +119,77 @@ do_tool() {
       boot=$(cat /proc/sys/kernel/random/boot_id) || fail_tool '缺少启动周期信息。'
       t=$(mktemp "$dir/.alarm.XXXXXX") && echo "$arg $extra $lo $hi $boot $now $up" > "$t" &&
         mv -f "$t" "$dir/alarm-lease" || fail_tool '无法更新闹钟授权。';;
+    charge-mode)
+      check_version; control_dir
+      [ "$arg" = 0 ] || [ "$arg" = 1 ] || [ "$arg" = 2 ] || fail_tool '停充方式不支持。'
+      "$acc" -D >/dev/null 2>&1 || fail_tool '请先启动 ACC。'
+      current=$(switch_value) || fail_tool '无法读取当前充电开关。'
+      suffix=
+      case "$current" in *' --') suffix=' --'; current=${current% --};; esac
+      case "$current" in
+        'battery/constant_charge_current_max 3300000 0')
+          original='battery/constant_charge_current_max 3300000 0';;
+        'battery/constant_charge_current_max 3300000 10000')
+          original='battery/constant_charge_current_max 3300000 10000';;
+        'battery/input_suspend 0 1')
+          original='battery/input_suspend 0 1';;
+        *) fail_tool '当前充电开关已被自定义，保留原配置。';;
+      esac
+      original="$original$suffix"
+      input_node=/sys/class/power_supply/battery/input_suspend
+      prior_suspend=$(cat "$input_node" 2>/dev/null || :)
+      case "$prior_suspend" in 0|1) ;; *) prior_suspend=;; esac
+      rollback_mode() {
+        "$acc" -s "charging_switch=$original" </dev/null >/dev/null 2>&1 || :
+        [ -z "$prior_suspend" ] || echo "$prior_suspend" > "$input_node" 2>/dev/null || :
+        "$acc" -D restart </dev/null >/dev/null 2>&1 || :
+      }
+      if [ "$arg" = 0 ]; then
+        target="battery/constant_charge_current_max 3300000 0$suffix"
+        mode='停充 0mA'
+      elif [ "$arg" = 1 ]; then
+        target="battery/constant_charge_current_max 3300000 10000$suffix"
+        mode='空闲保持（约 10mA）'
+      else
+        target="battery/input_suspend 0 1$suffix"
+        mode='断开输入'
+      fi
+      [ "$original" != "$target" ] || { echo "当前已是${mode}。"; return 0; }
+      if [ "$arg" != 2 ]; then
+        echo 0 > "$input_node" 2>/dev/null || fail_tool '无法恢复 USB 输入。'
+      fi
+      "$acc" -s "charging_switch=$target" </dev/null >/dev/null 2>&1 || {
+        rollback_mode
+        fail_tool 'ACC 未接受新的停充方式。';
+      }
+      [ "$(switch_value)" = "$target" ] || {
+        rollback_mode
+        fail_tool 'ACC 回读与新停充方式不一致。';
+      }
+      if ! "$acc" -D restart </dev/null >/dev/null 2>&1; then
+        rollback_mode
+        fail_tool 'ACC 重启失败，已保留原停充方式。'
+      fi
+      attempt=0
+      until "$acc" -D >/dev/null 2>&1; do
+        attempt=$((attempt + 1))
+        [ "$attempt" -lt 12 ] || {
+          rollback_mode
+          fail_tool '未确认 ACC 已恢复运行，已保留原停充方式。';
+        }
+        sleep 1
+      done
+      [ "$(switch_value)" = "$target" ] || {
+        rollback_mode
+        fail_tool '重启后停充方式与请求不一致，已保留原停充方式。';
+      }
+      if [ "$arg" != 2 ]; then
+        echo 0 > "$input_node" 2>/dev/null || {
+          rollback_mode
+          fail_tool 'USB 输入未能恢复，已保留原停充方式。';
+        }
+      fi
+      echo "已切换为${mode}，ACC 已重启并完成回读。";;
     slow|undo)
       check_version; control_dir
       "$acc" -D >/dev/null 2>&1 || fail_tool '请先启动 ACC。'

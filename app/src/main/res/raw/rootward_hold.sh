@@ -117,6 +117,52 @@ rootward_percent() {
   case "$1" in 0|[1-9]|[1-9][0-9]|100) return 0 ;; *) return 1 ;; esac
 }
 
+rootward_force_write() {
+  local remaining=$1 lower=$2 target=$3 reached=$4 pending
+  pending=$(mktemp "$rootward_dir/.force.XXXXXX") || return 1
+  (umask 077; printf '%s %s %s %s\n' "$remaining" "$lower" "$target" "$reached" > "$pending" &&
+    mv -f "$pending" "$rootward_dir/force") || { rm -f "$pending"; return 1; }
+}
+
+# Highest-priority temporary override. Each completed charge consumes one
+# authorization; the next one starts only after the normal resume threshold.
+rootward_force() {
+  local remaining force_lower target reached extra level
+  [ -f "$rootward_dir/force" ] && [ ! -L "$rootward_dir/force" ] &&
+    [ "$(stat -c '%u:%g:%a' "$rootward_dir/force")" = '0:0:600' ] || {
+      rm -f "$rootward_dir/force" 2>/dev/null || :
+      return 1
+    }
+  IFS=' ' read -r remaining force_lower target reached extra < "$rootward_dir/force" || {
+    rm -f "$rootward_dir/force"; return 1
+  }
+  case "$remaining" in [1-9]|[1-9][0-9]) ;; *) rm -f "$rootward_dir/force"; return 1;; esac
+  rootward_percent "$force_lower" && rootward_percent "$target" && [ "$target" -gt 0 ] &&
+    [ "$force_lower" -lt "$target" ] &&
+    case "$reached" in 0|1) ;; *) return 1;; esac && [ -z "$extra" ] || {
+      rm -f "$rootward_dir/force"; return 1
+    }
+  IFS= read -r level 2>/dev/null < "$battCapacity" && rootward_percent "$level" || return 2
+  if [ "$reached" = 1 ]; then
+    if [ "$level" -le "$force_lower" ]; then
+      rootward_force_write "$remaining" "$force_lower" "$target" 0 || return 2
+      reached=0
+    else
+      return 1
+    fi
+  fi
+  if [ "$level" -ge "$target" ]; then
+    remaining=$((remaining - 1))
+    if [ "$remaining" -le 0 ]; then
+      rm -f "$rootward_dir/force" || return 2
+    else
+      rootward_force_write "$remaining" "$force_lower" "$target" 1 || return 2
+    fi
+    return 1
+  fi
+  return 0
+}
+
 # ACC sources plug-ins before assigning isAccd and versionCode. Only its daemon
 # defines these two capacity predicates and already owns acc.lock at this point.
 command -v _ge_pause_cap >/dev/null 2>&1 && command -v _le_resume_cap >/dev/null 2>&1 || return 0
@@ -144,6 +190,7 @@ if command -v _lt_pause_cap >/dev/null 2>&1; then
   _lt_pause_cap() {
     if $rootward_strict; then
       rootward_cold && return 1
+      if rootward_force; then return 0; elif [ "$?" = 2 ]; then return 1; fi
       if rootward_trip; then return 0; elif [ "$?" = 2 ]; then return 1; fi
     fi
     rootward_original_below_cap
@@ -159,6 +206,7 @@ if command -v below_abs_lims >/dev/null 2>&1; then
     rootward_original_below || return 1
     if $rootward_strict; then
       rootward_cold && return 1
+      if rootward_force; then rootward_cooling_override=true; return 0; elif [ "$?" = 2 ]; then return 1; fi
       if rootward_trip; then rootward_cooling_override=true; return 0; elif [ "$?" = 2 ]; then return 1; fi
       if $rootward_waiting; then
         rootward_resume_once || return 1
@@ -347,7 +395,7 @@ rootward_refresh() {
       "$TMPDIR"/*) ;;
       *) if $rootward_loaded; then
            rootward_trip_clear "$rootward_dir"/trip.* || :
-           rm -f "$rootward_dir/loaded-v6-pid"
+           rm -f "$rootward_dir/loaded-v7-pid"
            rootward_loaded=false
          fi;;
     esac
@@ -357,8 +405,8 @@ rootward_refresh() {
   if ! $rootward_loaded; then
     [ "$(stat -c '%u:%g:%a' "$rootward_dir")" = '0:0:700' ] || return 0
     # Publish inside the root-owned directory rather than ACC's shared tmpfs.
-    (umask 077; printf '%s\n' "$$" > "$rootward_dir/loaded-v6-pid.new" &&
-      mv -f "$rootward_dir/loaded-v6-pid.new" "$rootward_dir/loaded-v6-pid") || return 0
+    (umask 077; printf '%s\n' "$$" > "$rootward_dir/loaded-v7-pid.new" &&
+      mv -f "$rootward_dir/loaded-v7-pid.new" "$rootward_dir/loaded-v7-pid") || return 0
     rootward_loaded=true
   fi
 
@@ -370,6 +418,7 @@ rootward_refresh() {
     [ ! -f "$rootward_dir/resume-once" ] || rm -f "$rootward_dir/resume-once"
     rootward_trip_clear "$rootward_dir"/trip.* || :
     rm -f "$rootward_dir"/plan-*
+    rm -f "$rootward_dir/force"
     return 0
   fi
 
@@ -448,7 +497,7 @@ rootward_observe() {
   case "$status" in 'Not charging') status=Idle;; Charging|Discharging|Full) ;; *) status=Unknown;; esac
   phase=fill; $rootward_waiting && phase=wait
   set -- "$rootward_dir"/trip.* "$rootward_dir"/plan-*
-  if [ -d "$1" ] || [ -f "$rootward_dir/resume-once" ]; then phase=override
+  if [ -f "$rootward_dir/force" ] || [ -d "$1" ] || [ -f "$rootward_dir/resume-once" ]; then phase=override
   elif [ -f "$2" ]; then phase=reserved; fi
   if [ -e "$rootward_dir/alarm-lease" ]; then phase=reserved; fi
   if rootward_cold; then phase=cold; fi
@@ -502,6 +551,7 @@ rootward_resume_once() {
 _ge_pause_cap() {
   rootward_cold && return 0
   if $rootward_strict; then
+    if rootward_force; then return 1; elif [ "$?" = 2 ]; then return 0; fi
     if rootward_trip; then return 1; elif [ "$?" = 2 ]; then return 0; fi
   fi
   if $rootward_strict && $rootward_waiting; then
@@ -522,6 +572,7 @@ _le_resume_cap() {
   rootward_resuming_override=false
   rootward_cold && return 1
   if $rootward_strict; then
+    if rootward_force; then rootward_resuming_override=true; return 0; elif [ "$?" = 2 ]; then return 1; fi
     if rootward_trip; then rootward_resuming_override=true; return 0; elif [ "$?" = 2 ]; then return 1; fi
   fi
   if $rootward_strict && $rootward_waiting; then
