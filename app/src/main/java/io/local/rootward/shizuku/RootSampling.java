@@ -1,13 +1,13 @@
 package io.local.rootward.shizuku;
 
-import io.local.accpanel.acc.AccState;
+import io.github.acteds.voltdock.acc.AccState;
 
 import android.app.*;
 import android.content.*;
 import android.os.*;
-import io.local.accpanel.acc.AccBackend;
-import io.local.accpanel.MainActivity;
-import io.local.accpanel.RootAlarm;
+import io.github.acteds.voltdock.acc.AccBackend;
+import io.github.acteds.voltdock.MainActivity;
+import io.github.acteds.voltdock.RootAlarm;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -79,7 +79,7 @@ public final class RootSampling extends Service {
       b = new Notification.Builder(this, CHANNEL);
     } else b = new Notification.Builder(this);
     b.setSmallIcon(android.R.drawable.ic_lock_idle_charging)
-        .setContentTitle("归根 · 养护观察")
+        .setContentTitle("泊电 · 养护观察")
         .setContentText("正在检查已开启的记录或闹钟计划")
         .setOngoing(true)
         .setContentIntent(

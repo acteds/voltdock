@@ -254,7 +254,7 @@ public final class MainActivity extends Activity implements ThemePack.Host {
     scroll.addView(root);
     setContentView(scroll);
     DisplayLayout.protectContent(this, scroll);
-    appTitle = text(root, "归根 · Shizuku", 27, ink, true);
+    appTitle = text(root, "泊电 · Shizuku", 27, ink, true);
     themeHome = makeHome();
     LinearLayout.LayoutParams homeLayout = new LinearLayout.LayoutParams(-1, -2);
     homeLayout.bottomMargin = px(12);
@@ -499,7 +499,7 @@ public final class MainActivity extends Activity implements ThemePack.Host {
     String controlHint;
     if (hardware) controlHint = "硬件状态见下方巡航读数，提前补电仍受温控约束。";
     else if (outlet) controlHint = "本轮建议用于智能插座联动，供电状态以插座回读为准。";
-    else if (sharing) controlHint = "归根将本轮建议共享给指定应用，实际动作由接收方确认。";
+    else if (sharing) controlHint = "泊电将本轮建议共享给指定应用，实际动作由接收方确认。";
     else controlHint = "开关可重新安排上限提醒，实际充电由系统决定。";
     BoostWindow.Stage planStage = BoostPlan.stage(prefs, System.currentTimeMillis(), p, r == null ? -1 : r.level);
     String waiting = planStage == BoostWindow.Stage.OPEN
@@ -621,8 +621,8 @@ public final class MainActivity extends Activity implements ThemePack.Host {
     new AlertDialog.Builder(this)
         .setTitle("启用硬件自动巡航？")
         .setMessage(
-            "归根会在达到电量或温度上限时请求驱动停充，回落至恢复下限且温度允许时恢复系统自动充电。插拔保留巡航阶段。系统温控及厂商上限仍然有效。若 Shizuku"
-                + " 断开、归根被强制停止或卸载，停充可能仍然有效。请先关闭巡航并确认已恢复系统控制。")
+            "泊电会在达到电量或温度上限时请求驱动停充，回落至恢复下限且温度允许时恢复系统自动充电。插拔保留巡航阶段。系统温控及厂商上限仍然有效。若 Shizuku"
+                + " 断开、泊电被强制停止或卸载，停充可能仍然有效。请先关闭巡航并确认已恢复系统控制。")
         .setNegativeButton("取消", null)
         .setPositiveButton(
             "启用巡航",
@@ -772,7 +772,7 @@ public final class MainActivity extends Activity implements ThemePack.Host {
           .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()))) return;
     }
     if (!openSettings(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-        Uri.parse("package:" + getPackageName())))) msg("请在系统设置中打开归根的通知设置");
+        Uri.parse("package:" + getPackageName())))) msg("请在系统设置中打开泊电的通知设置");
   }
 
   private boolean openSettings(Intent intent) {

@@ -64,7 +64,7 @@ final class OemDialog {
       boolean undo) {
     new AlertDialog.Builder(a)
         .setTitle(undo ? "恢复之前的原厂保护？" : "启用该固件提供的固定限充？")
-        .setMessage("系统可能在退出归根后继续执行该设置。提交后会重新读取固件状态。")
+        .setMessage("系统可能在退出泊电后继续执行该设置。提交后会重新读取固件状态。")
         .setNegativeButton("取消", null)
         .setPositiveButton(
             "确认",

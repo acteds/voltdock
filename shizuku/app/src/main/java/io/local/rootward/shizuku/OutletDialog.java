@@ -27,7 +27,7 @@ final class OutletDialog {
               + p.getString("status", "")
               + "\n";
     message +=
-        "只选择给这台手机充电的专用插座。归根按电量和温控请求供电，并核对执行设备上报的开关状态。手机离线或关机时若需保底通电，请在插座或家庭控制器设置超时。";
+        "只选择给这台手机充电的专用插座。泊电按电量和温控请求供电，并核对执行设备上报的开关状态。手机离线或关机时若需保底通电，请在插座或家庭控制器设置超时。";
     if (!p.getString("meter","").isEmpty()) {
       long at=p.getLong("meterAt",0); Reading reading=Reading.now(a);
       message+="\n"+DateFormat.getDateTimeInstance().format(new Date(at))+"　"+p.getString("meter","");
@@ -72,7 +72,7 @@ final class OutletDialog {
                             else
                               new AlertDialog.Builder(a)
                                   .setTitle("启用 " + entity + "？")
-                                  .setMessage("达到上限或过热时会切断该插座。仅当归根已确认由自己断电，才会在允许充电时自动恢复。")
+                                  .setMessage("达到上限或过热时会切断该插座。仅当泊电已确认由自己断电，才会在允许充电时自动恢复。")
                                   .setNegativeButton("取消", null)
                                   .setPositiveButton(
                                       "启用",

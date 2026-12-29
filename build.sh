@@ -21,7 +21,7 @@ if [[ ! -r "$android_jar" || ! -x "$tools_dir/d8" ]]; then
     echo "Set ANDROID_HOME to an SDK containing platform 37.2 and build-tools 37.0.0." >&2
     exit 1
 fi
-if [[ ! -r "$source_dir/java/io/local/accpanel/MainActivity.java" ]]; then
+if [[ ! -r "$source_dir/java/io/github/acteds/voltdock/MainActivity.java" ]]; then
     echo "The launcher source MainActivity.java is missing." >&2
     exit 1
 fi
@@ -100,5 +100,5 @@ fi
     --out "$stage/signed.apk" "$stage/aligned.apk"
 "$tools_dir/zipalign" -c 4 "$stage/signed.apk"
 "$tools_dir/apksigner" verify --verbose "$stage/signed.apk"
-mv -f "$stage/signed.apk" "$build_dir/Rootward.apk"
-echo "$build_dir/Rootward.apk"
+mv -f "$stage/signed.apk" "$build_dir/VoltDock.apk"
+echo "$build_dir/VoltDock.apk"

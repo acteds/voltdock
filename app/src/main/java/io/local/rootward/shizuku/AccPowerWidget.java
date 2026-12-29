@@ -2,8 +2,8 @@ package io.local.rootward.shizuku;
 
 import android.content.Context;
 import android.content.Intent;
-import io.local.accpanel.MainActivity;
-import io.local.accpanel.R;
+import io.github.acteds.voltdock.MainActivity;
+import io.github.acteds.voltdock.R;
 
 public final class AccPowerWidget extends BatteryWidget {
   public AccPowerWidget() {

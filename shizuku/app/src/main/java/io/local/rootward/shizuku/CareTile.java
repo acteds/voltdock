@@ -58,9 +58,9 @@ public final class CareTile extends TileService {
     String level = reading != null && reading.level >= 0 ? reading.level + "% · " : "";
     String detail = level + status;
     tile.setState(monitoring ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-    tile.setLabel(Build.VERSION.SDK_INT >= 29 ? "归根" : "归根 · " + status);
+    tile.setLabel(Build.VERSION.SDK_INT >= 29 ? "泊电" : "泊电 · " + status);
     if (Build.VERSION.SDK_INT >= 29) tile.setSubtitle(detail);
-    tile.setContentDescription("归根 · " + detail + "，打开补电计划");
+    tile.setContentDescription("泊电 · " + detail + "，打开补电计划");
     tile.updateTile();
   }
 

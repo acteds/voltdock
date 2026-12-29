@@ -191,7 +191,7 @@ final class SmartOutlet {
             "插座报告"
                 + (s.mode.equals("on") ? "通电。" : "断电。")
                 + (s.mode.equals("off") && p.getString("owner", "").isEmpty()
-                    ? "原本已断电，归根不会自动开启。"
+                    ? "原本已断电，泊电不会自动开启。"
                     : ""),
             false);
       boolean on = step == OutletPolicy.Step.ON;

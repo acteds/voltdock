@@ -80,14 +80,14 @@ public final class WatchService extends Service {
     if ((i != null && "stop".equals(i.getAction())) || !p.getBoolean("watch", false)) {
       WeeklyPlan.disable(BoostPlan.clear(p.edit())).putBoolean("watch", false).putBoolean("cruise", false).apply();
       getSystemService(NotificationManager.class).cancel(BoostPlan.NOTICE);
-      startForeground(31, notice(STATUS, "归根正在停止记录", "检查本次巡航和充电插座状态", true));
+      startForeground(31, notice(STATUS, "泊电正在停止记录", "检查本次巡航和充电插座状态", true));
       int[] remaining = {2};
       Runnable released = () -> { if (--remaining[0] == 0) stopSelf(id); };
       SmartOutlet.stop(this, released);
       cruise.stop(released);
       return START_NOT_STICKY;
     }
-    startForeground(31, notice(STATUS, "归根正在记录", "电量、温度和充放电状态", true));
+    startForeground(31, notice(STATUS, "泊电正在记录", "电量、温度和充放电状态", true));
     if (!registered) {
       segment = System.currentTimeMillis();
       registered = true;
@@ -120,7 +120,7 @@ public final class WatchService extends Service {
         noBattery = true;
         lastSaved = 0;
         getSystemService(NotificationManager.class).notify(31,
-            notice(STATUS, "归根 · 等待电池读数", "系统当前未报告可用的电池", true));
+            notice(STATUS, "泊电 · 等待电池读数", "系统当前未报告可用的电池", true));
         CareWidget.refresh(this);
         sendBroadcast(new Intent(UPDATE).setPackage(getPackageName()));
       }
@@ -205,7 +205,7 @@ public final class WatchService extends Service {
           31,
           notice(
               STATUS,
-              "归根 · " + (r.level < 0 ? "—" : r.level + "%") + "  " + r.temperature(),
+              "泊电 · " + (r.level < 0 ? "—" : r.level + "%") + "  " + r.temperature(),
               r.source() + " · " + r.state(),
               true));
       sendBroadcast(new Intent(UPDATE).setPackage(getPackageName()));
@@ -232,7 +232,7 @@ public final class WatchService extends Service {
     } else if (allow != announced) {
       p.edit().putBoolean(BoostPlan.ANNOUNCED, allow).apply();
       String msg = allow ? "本次窗口内可补至 " + target + "%。"
-          + (hardware ? "归根正在核对驱动。" : "如需实际充电，请接入电源或由外部联动供电。")
+          + (hardware ? "泊电正在核对驱动。" : "如需实际充电，请接入电源或由外部联动供电。")
           : "待电量与温度读数满足条件后，窗口内可继续。";
       if (allow && departure) nm.cancel(32);
       nm.notify(BoostPlan.NOTICE, notice(ALERT, allow ? "已到预约补电时间" : "预约补电暂缓", msg, false));

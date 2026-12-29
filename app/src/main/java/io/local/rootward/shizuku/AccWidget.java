@@ -1,14 +1,14 @@
 package io.local.rootward.shizuku;
 
-import io.local.accpanel.acc.AccState;
+import io.github.acteds.voltdock.acc.AccState;
 
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.text.format.DateUtils;
-import io.local.accpanel.acc.AccBackend;
-import io.local.accpanel.MainActivity;
-import io.local.accpanel.R;
+import io.github.acteds.voltdock.acc.AccBackend;
+import io.github.acteds.voltdock.MainActivity;
+import io.github.acteds.voltdock.R;
 
 public final class AccWidget extends BatteryWidget {
   public AccWidget() {
@@ -16,7 +16,7 @@ public final class AccWidget extends BatteryWidget {
         R.id.widget_state, R.id.widget_refresh);
   }
 
-  public static final String CONTROLS = "io.local.accpanel.widget.CONTROLS";
+  public static final String CONTROLS = "io.github.acteds.voltdock.widget.CONTROLS";
   private static final String SNAPSHOT = "widget_acc_readback";
 
   public static void remember(Context c, AccState s) {

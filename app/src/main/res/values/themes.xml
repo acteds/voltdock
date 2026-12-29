@@ -8,5 +8,5 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
     <style name="AppTheme" parent="@style/AppThemeBase" />
-    <color name="icon_background">#173D34</color>
+    <color name="icon_background">#123D3A</color>
 </resources>

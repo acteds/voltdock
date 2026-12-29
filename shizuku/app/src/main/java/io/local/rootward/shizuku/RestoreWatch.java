@@ -36,7 +36,7 @@ public final class RestoreWatch extends BroadcastReceiver {
           WatchNotices.builder(context, WatchService.ALERT)
               .setSmallIcon(android.R.drawable.ic_lock_idle_charging)
               .setContentTitle("电池记录等待恢复")
-              .setContentText("系统限制了后台启动，点此打开归根继续记录。")
+              .setContentText("系统限制了后台启动，点此打开泊电继续记录。")
               .setContentIntent(open)
               .setAutoCancel(true)
               .build());

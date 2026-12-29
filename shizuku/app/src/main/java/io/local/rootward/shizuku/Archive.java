@@ -101,7 +101,7 @@ final class Archive extends SQLiteOpenHelper {
   EventPage eventPage(long now, long beforeId) {
     SQLiteDatabase db = getWritableDatabase();
     expireEvents(db, now);
-    StringBuilder text = new StringBuilder("按记录先后倒序，保留近 30 天最多 500 条。策略表示归根的判断，"
+    StringBuilder text = new StringBuilder("按记录先后倒序，保留近 30 天最多 500 条。策略表示泊电的判断，"
         + "驱动及插座回执表示各自报告的状态。Android 充放电状态来自系统。");
     java.text.DateFormat format = new java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.CHINA);
     try (Cursor rows = db.rawQuery("SELECT id,ts,source,detail FROM care_events WHERE id < ? ORDER BY id DESC LIMIT 26",
